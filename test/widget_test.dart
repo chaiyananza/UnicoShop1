@@ -1,30 +1,25 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:myapp/main.dart';
+// ต้อง import ไฟล์ที่เกี่ยวข้องกับ UniqloApp ด้วย หากมันอยู่ในไฟล์แยก
+// ตัวอย่าง: import 'package:myapp/main.dart'; 
+// (สมมติว่า UniqloApp อยู่ใน main.dart)
+import 'package:myapp/main.dart'; // แก้ myapp เป็นชื่อโปรเจกต์ของคุณ
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const UniqloApp());
+  // ลบ 'Counter increments smoke test' ออก
+  
+  testWidgets('Uniqlo app displays title and product list', (WidgetTester tester) async {
+    // ใช้ UniqloApp (ตัวใหญ่) ตามการแก้ไขใน main.dart
+    await tester.pumpWidget(const UniqloApp()); 
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
-
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    // ตรวจสอบว่า Title ของ AppBar แสดงผล
+    expect(find.text('Uniqlo Shop'), findsOneWidget); 
+    
+    // ตรวจสอบว่า Widget ListView ถูกแสดงผล
+    expect(find.byType(ListView), findsOneWidget); 
+    
+    // ตรวจสอบว่าสินค้าแรกแสดงป้ายกำกับ 'uni01'
+    expect(find.text('uni01'), findsOneWidget); 
   });
 }
